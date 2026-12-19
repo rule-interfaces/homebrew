@@ -1,3 +1,5 @@
+import FIPS_180_4_Digest
+
 extension Homebrew.Cask: Swift.CustomStringConvertible {
     public var description: Swift.String {
         let arch = silicon ? "\n  depends_on arch: :arm64" : ""
@@ -7,7 +9,7 @@ extension Homebrew.Cask: Swift.CustomStringConvertible {
               version "\(version)"
               sha256 "\(sha256.hex)"
 
-              url "\(download.base)/\(download.file)-#{version}.zip\(download.query)"
+              url "\(download.base)/\(download.stem)-#{version}.zip\(download.query)"
               name "\(name)"
               desc "\(summary)"
               homepage "\(homepage)"
@@ -18,7 +20,7 @@ extension Homebrew.Cask: Swift.CustomStringConvertible {
               end
 
               auto_updates true
-              depends_on macos: :\(macOS.rawValue)\(arch)
+              depends_on macos: :\(macOS)\(arch)
 
               app "\(app).app"
               binary "#{appdir}/\(app).app/\(binary)"

@@ -26,6 +26,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/process", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
+        .package(url: "https://github.com/rule-codes/version", branch: "main", traits: ["Parser"]),
         .package(url: "https://github.com/rule-codes/release", branch: "main", traits: ["App"]),
     ],
     targets: [
@@ -34,6 +35,7 @@ let package = Package(
             dependencies: [
                 .product(name: "FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .target(
@@ -42,7 +44,7 @@ let package = Package(
                 .target(name: "Homebrew"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "File System Interface", package: "file-system"),
-                .product(name: "Kernel", package: "kernel"),
+                .product(name: "Kernel File", package: "kernel"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Process Interface", package: "process"),
@@ -53,13 +55,17 @@ let package = Package(
             dependencies: [
                 .target(name: "Homebrew"),
                 .target(name: "Homebrew Tap"),
+                .product(name: "Version", package: "version", condition: .when(traits: ["Release"])),
                 .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
             ]
         ),
         .testTarget(
             name: "Homebrew Tests",
             dependencies: [
-                .target(name: "Homebrew")
+                .target(name: "Homebrew"),
+                .product(name: "FIPS 180-4 Digest", package: "nist-fips-180-4"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .testTarget(
@@ -68,10 +74,27 @@ let package = Package(
                 .target(name: "Homebrew"),
                 .target(name: "Homebrew Tap"),
                 .target(name: "Homebrew Release"),
+                .product(name: "File System", package: "file-system"),
+                .product(name: "File System Interface", package: "file-system"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Process Interface", package: "process"),
             ]
         ),
-    ]
+    ],
+    swiftLanguageModes: [.v6]
 )
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}

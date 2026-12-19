@@ -2,16 +2,17 @@ import FIPS_180_4_Digest
 import Homebrew
 import IETF_RFC_3986
 import Testing
+import Version
 
 @Suite
 struct `Homebrew.Cask Tests` {
-    static func cask(macOS: Homebrew.macOS = .goldenGate, silicon: Bool = true) throws -> Homebrew.Cask {
+    static func cask(macOS: Homebrew.Cask.Platform = .goldenGate, silicon: Bool = true) throws -> Homebrew.Cask {
         let site = try IETF.RFC.`3986`.URI("https://example.com/example")
         return Homebrew.Cask(
             token: "example",
-            version: "1.2.3",
+            version: try #require(Version.Tools(parsing: "1.2.3")),
             sha256: try #require(NIST.FIPS.`180`.`4`.Digest(hex: String(repeating: "ab", count: 32))),
-            download: .init(base: site, file: "Example", query: "?ref=homebrew"),
+            download: .init(base: site, stem: "Example", query: "?ref=homebrew"),
             name: "Example",
             summary: "An example.",
             homepage: site,
@@ -43,9 +44,9 @@ struct `Homebrew.Cask Tests` {
     }
 
     @Test
-    func `a deployment target names its macOS, and an unknown one names none`() {
-        #expect(Homebrew.macOS(version: "27.2") == .goldenGate)
-        #expect(Homebrew.macOS(version: "15.0") == .sequoia)
-        #expect(Homebrew.macOS(version: "12.0") == nil)
+    func `a deployment target names its macOS, and an unknown one names none`() throws {
+        #expect(Homebrew.Cask.Platform(version: try #require(Version.Tools(parsing: "27.2"))) == .goldenGate)
+        #expect(Homebrew.Cask.Platform(version: try #require(Version.Tools(parsing: "15.0"))) == .sequoia)
+        #expect(Homebrew.Cask.Platform(version: try #require(Version.Tools(parsing: "12.0"))) == nil)
     }
 }

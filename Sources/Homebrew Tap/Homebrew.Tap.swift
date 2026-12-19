@@ -1,10 +1,9 @@
-public import Homebrew
 public import File_System
 public import File_System_Interface
-import Kernel_File
+public import Homebrew
 public import Path
-import Process
-import Process_Interface
+public import Process
+public import Process_Interface
 
 extension Homebrew {
     public struct Tap: Sendable {
@@ -26,16 +25,6 @@ extension Homebrew {
 }
 
 extension Homebrew.Tap {
-    public struct Failure: Swift.Error, Sendable, Equatable, CustomStringConvertible {
-        public let description: Swift.String
-
-        public init(_ description: Swift.String) {
-            self.description = description
-        }
-    }
-}
-
-extension Homebrew.Tap {
     public func ready() -> Swift.String? {
         let status = run(["git", "status", "--porcelain"])
         return status.succeeded && status.output.isEmpty ? nil : "\(directory) is missing or dirty"
@@ -49,7 +38,9 @@ extension Homebrew.Tap {
             throw .init("\(token) names no cask: \(error)")
         }
         do {
-            try? writing.delete(at: casks, contents: .deleted)
+            do throws(File.System.Delete.Error) {
+                try writing.delete(at: casks, contents: .deleted)
+            } catch {}
             try writing.write(Swift.Array(cask.utf8).map(Byte.init(bitPattern:)), to: casks, intermediates: .created, options: .init())
         } catch {
             throw .init("could not write \(casks): \(error)")
@@ -63,11 +54,6 @@ extension Homebrew.Tap {
 }
 
 extension Homebrew.Tap {
-    struct Output {
-        let succeeded: Swift.Bool
-        let output: Swift.String
-        let error: Swift.String
-    }
 
     func run(_ arguments: [Swift.String]) -> Output {
         let configuration = Process.Spawn.Configuration(
