@@ -33,7 +33,7 @@ let package = Package(
         .target(
             name: "Homebrew",
             dependencies: [
-                .product(name: "FIPS 180-4 Digest", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
             ]
@@ -63,7 +63,7 @@ let package = Package(
             name: "Homebrew Tests",
             dependencies: [
                 .target(name: "Homebrew"),
-                .product(name: "FIPS 180-4 Digest", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
             ]

@@ -1,6 +1,6 @@
-import FIPS_180_4_Digest
 import Homebrew
 import IETF_RFC_3986
+import NIST_FIPS_180_4_Digest
 import Testing
 import Version
 
