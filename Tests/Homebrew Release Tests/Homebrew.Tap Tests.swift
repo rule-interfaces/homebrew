@@ -11,6 +11,7 @@ import Testing
 @Suite
 struct `Homebrew.Tap Tests` {
     final class Log: Sendable {
+        // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
         let commands = Mutex<[[Swift.String]]>([])
     }
 
