@@ -38,7 +38,7 @@
             let version = try #require(Version.Tools(parsing: "1.0"))
             let day = try #require(ISO.`8601`.CalendarDate(extended: "2026-11-01"))
             let build = try #require(Release.App.Build(app: app, version: version, day: day))
-            let digest = try #require(NIST.FIPS.`180`.`4`.Digest(hex: String(repeating: "ab", count: 32)))
+            let digest = try #require(NIST.FIPS.`180-4`.Digest(hex: String(repeating: "ab", count: 32)))
             return .init(build: build, direct: direct, sha256: digest, requirements: .init(minimum: minimum, architectures: ["arm64"]))
         }
 
