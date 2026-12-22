@@ -10,3 +10,5 @@ extension Homebrew.Cask {
         }
     }
 }
+
+extension Homebrew.Cask.Zap: Swift.Hashable {}

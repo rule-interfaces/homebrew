@@ -15,3 +15,5 @@ extension Homebrew.Cask {
         }
     }
 }
+
+extension Homebrew.Cask.Download: Swift.Hashable {}

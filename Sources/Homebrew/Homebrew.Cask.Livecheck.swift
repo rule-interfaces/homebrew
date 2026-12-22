@@ -7,3 +7,5 @@ extension Homebrew.Cask {
         }
     }
 }
+
+extension Homebrew.Cask.Livecheck: Swift.Hashable {}

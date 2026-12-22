@@ -9,3 +9,5 @@ extension Homebrew.Tap {
         }
     }
 }
+
+extension Homebrew.Tap.Failure: Swift.Hashable {}

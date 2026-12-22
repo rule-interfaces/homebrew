@@ -1,5 +1,9 @@
 #if Release
+    import File_System
+    import File_System_Interface
     import Homebrew_Release
+    import Process
+    import Process_Interface
     import Testing
 
     @Suite
@@ -51,6 +55,28 @@
         @Test
         func `a deployment target Homebrew does not name gives no cask`() throws {
             #expect(try Self.entry(minimum: "12.0").homebrew == nil)
+        }
+
+        @Test
+        func `the tap answers the release's cask contract`() throws {
+            let cask = Release.App.Cask.homebrew(
+                Homebrew.Tap(
+                    directory: "/tap",
+                    running: .init { input in
+                        let pushes = Array(input.configuration.arguments.dropFirst()).prefix(2) == ["git", "push"]
+                        return .init(status: .exited(code: pushes ? 1 : 0))
+                    },
+                    writing: .init(write: { _ in }, delete: { _ in }, copy: { _ in }, move: { _ in }),
+                    path: ["/usr/bin"]
+                )
+            )
+            let entry = try Self.entry()
+            #expect(cask.ready() == nil)
+            #expect(cask.render(entry) == entry.homebrew?.description)
+            #expect(cask.render(try Self.entry(minimum: "12.0")) == nil)
+            #expect(throws: Release.App.Failure("git push -q failed\n")) {
+                try cask.publish("cask \"example\" do\nend\n", as: "example")
+            }
         }
     }
 #endif
