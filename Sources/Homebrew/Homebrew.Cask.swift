@@ -1,5 +1,5 @@
 public import IETF_RFC_3986
-public import NIST_FIPS_180_4_Digest
+public import NIST_FIPS_180_4
 public import Version
 
 extension Homebrew {

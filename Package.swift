@@ -25,7 +25,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/process", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Interface"]),
-        .package(url: "https://github.com/rule-codes/kernel", branch: "main"),
         .package(url: "https://github.com/rule-codes/version", branch: "main", traits: ["Parser"]),
         .package(url: "https://github.com/rule-codes/release", branch: "main", traits: ["App"]),
     ],
@@ -33,7 +32,7 @@ let package = Package(
         .target(
             name: "Homebrew",
             dependencies: [
-                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
             ]
@@ -44,7 +43,6 @@ let package = Package(
                 .target(name: "Homebrew"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "File System Interface", package: "file-system"),
-                .product(name: "Kernel File", package: "kernel"),
                 .product(name: "Path", package: "path"),
                 .product(name: "Process", package: "process"),
                 .product(name: "Process Interface", package: "process"),
@@ -63,7 +61,7 @@ let package = Package(
             name: "Homebrew Tests",
             dependencies: [
                 .target(name: "Homebrew"),
-                .product(name: "NIST FIPS 180-4 Digest", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
             ]
