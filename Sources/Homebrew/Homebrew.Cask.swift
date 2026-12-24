@@ -1,5 +1,5 @@
 public import IETF_RFC_3986
-public import NIST_FIPS_180_4
+public import NIST_FIPS_180
 public import Version
 
 extension Homebrew {
@@ -8,7 +8,7 @@ extension Homebrew {
 
         public let version: Version.Tools
 
-        public let sha256: NIST.FIPS.`180-4`.Digest
+        public let sha256: NIST.FIPS.`180`.Digest
 
         public let download: Download
 
@@ -35,7 +35,7 @@ extension Homebrew {
         public init(
             token: Swift.String,
             version: Version.Tools,
-            sha256: NIST.FIPS.`180-4`.Digest,
+            sha256: NIST.FIPS.`180`.Digest,
             download: Download,
             name: Swift.String,
             summary: Swift.String,

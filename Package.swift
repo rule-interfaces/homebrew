@@ -20,7 +20,7 @@ let package = Package(
         .trait(name: "Release", description: "Homebrew Release: the answer to the cask contract of an app's release in rule-codes/release")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/nist-fips-180-4", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nist-fips-180", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
         .package(url: "https://github.com/rule-codes/process", branch: "main", traits: ["Interface"]),
@@ -32,7 +32,7 @@ let package = Package(
         .target(
             name: "Homebrew",
             dependencies: [
-                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
             ]
@@ -61,7 +61,7 @@ let package = Package(
             name: "Homebrew Tests",
             dependencies: [
                 .target(name: "Homebrew"),
-                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
             ]

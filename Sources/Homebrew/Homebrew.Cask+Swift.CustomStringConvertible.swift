@@ -1,4 +1,4 @@
-import NIST_FIPS_180_4
+import NIST_FIPS_180
 
 extension Homebrew.Cask: Swift.CustomStringConvertible {
     public var description: Swift.String {

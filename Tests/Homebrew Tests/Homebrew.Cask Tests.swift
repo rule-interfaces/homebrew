@@ -1,6 +1,6 @@
 import Homebrew
 import IETF_RFC_3986
-import NIST_FIPS_180_4
+import NIST_FIPS_180
 import Testing
 import Version
 
@@ -11,7 +11,7 @@ struct `Homebrew.Cask Tests` {
         return Homebrew.Cask(
             token: "example",
             version: try #require(Version.Tools(parsing: "1.2.3")),
-            sha256: try #require(NIST.FIPS.`180-4`.Digest(hex: String(repeating: "ab", count: 32))),
+            sha256: try #require(NIST.FIPS.`180`.Digest(hex: String(repeating: "ab", count: 32))),
             download: .init(base: site, stem: "Example", query: "?ref=homebrew"),
             name: "Example",
             summary: "An example.",
