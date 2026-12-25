@@ -8,7 +8,7 @@
 
     @Suite
     struct `Release.App.Cask.Entry Tests` {
-        static func entry(minimum: String = "27.2") throws -> Release.App.Cask.Entry {
+        static func entry(minimum: Swift.String = "27.2") throws -> Release.App.Cask.Entry {
             let site = try IETF.RFC.`3986`.URI("https://example.com/example")
             let direct = try Release.App.Direct(
                 identifier: "example",
@@ -38,7 +38,7 @@
             let version = try #require(Version.Tools(parsing: "1.0"))
             let day = try #require(ISO.`8601`.`1`.CalendarDate(extended: "2026-11-01"))
             let build = try #require(Release.App.Build(app: app, version: version, day: day))
-            let digest = try #require(NIST.FIPS.`180`.Digest(hex: String(repeating: "ab", count: 32)))
+            let digest = try #require(NIST.FIPS.`180`.Digest(hex: Swift.String(repeating: "ab", count: 32)))
             return .init(build: build, direct: direct, sha256: digest, requirements: .init(minimum: minimum, architectures: ["arm64"]))
         }
 
