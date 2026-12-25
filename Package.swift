@@ -27,6 +27,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/file-system", branch: "main", traits: ["Interface"]),
         .package(url: "https://github.com/rule-codes/version", branch: "main", traits: ["Parser"]),
         .package(url: "https://github.com/rule-codes/release", branch: "main", traits: ["App"]),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -35,6 +36,7 @@ let package = Package(
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "Version", package: "version"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
